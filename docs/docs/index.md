@@ -12,7 +12,7 @@ Technical documentation for the Lasuarindo Group website. This section explains 
 | Data | `src/data/` catalogues with `{ id, en }` fields |
 | Routes | 17 lazy routes, including data-driven district and unit details |
 | Docs | Rspress v2, configured in `rspress.config.ts` |
-| Publication | GitHub Pages via GitHub Actions on `main` |
+| App publication | GitHub Pages via GitHub Actions on `main` (docs are built locally only) |
 
 ## What visitors can do
 

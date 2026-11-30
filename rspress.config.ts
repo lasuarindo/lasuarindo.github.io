@@ -9,12 +9,12 @@ export default defineConfig({
   root: 'docs',
   title: 'Lasuarindo Docs',
   lang: 'en',
-  // Published as a subpath of the same GitHub Pages site as the application.
-  // Local scripts override this with `--base /`.
+  // Base used by `npm run docs:build:pages` for a local check of the Pages-style path;
+  // CI no longer publishes the docs. Local scripts override this with `--base /`.
   base: '/docs/',
   siteOrigin: 'https://lasuarindo.github.io',
   // Symbol-only mark from public/favicon.png; it stays visible on light and dark.
-  // Served from the site root in both the local and Pages artifacts.
+  // Served from the site root in local docs builds and in the app's Pages artifact.
   logo: { light: '/logo.png', dark: '/logo.png', width: 28, height: 28 },
   // Same two families the application loads in index.html.
   head: [

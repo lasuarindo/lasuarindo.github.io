@@ -200,7 +200,7 @@ Components are grouped in `src/components/`:
 | Folder | Role | Examples |
 |---|---|---|
 | `layout/` | Site chrome | `RootLayout`, `Header`, `Footer`, `MobileMenu` |
-| `ui/` | Reusable page pieces | `AnimatedReveal`, `Breadcrumb`, `Icon`, `SectionHeader`, `StructuredData`, `UnitCard` |
+| `ui/` | Reusable page pieces | `AnimatedReveal`, `Breadcrumb`, `Icon`, `LazyImage`, `SectionHeader`, `StructuredData`, `UnitCard` |
 | `legal/` | Shared legal-page pieces | `LegalLayout`, `LegalSection` |
 
 A typical section uses a few of them together:
@@ -262,7 +262,7 @@ Units and ecosystems can carry `status: 'draft'`. The UI then renders a visible 
 
 ### CSS entry
 
-`src/index.css` imports Tailwind and the modular stylesheets in a fixed order. The last file, `editorial.css`, is unlayered and wins over Tailwind utilities. See [Design system](/docs/design-system) for the full table and class families.
+`src/index.css` imports Tailwind and the modular stylesheets in a fixed order. `editorial.css` is the final unlayered visual system and wins over Tailwind utilities; `lazy-image.css` is imported after it to fill the image frames. See [Design system](/docs/design-system) for the full table and class families.
 
 ```css
 @import "tailwindcss";
@@ -273,19 +273,32 @@ Units and ecosystems can carry `status: 'draft'`. The UI then renders a visible 
 @import "./assets/css/chrome.css";
 @import "./assets/css/animations.css";
 @import "./assets/css/editorial.css";
+@import "./assets/css/lazy-image.css";
 ```
 
 ### Images
 
-`src/assets/images/opt/` holds the WebP files the app imports. `raw/` keeps the source JPEGs and is never imported. Imports use the `@` alias:
+`src/assets/images/opt/` holds the WebP files the app imports. `raw/` keeps the source JPEGs and is never imported. Imports use the `@` alias, and images render through `LazyImage`:
 
 ```jsx
 import heroCity from '@/assets/images/opt/jakarta-golden-hour-1562367072-800-opt.webp'
+import { LazyImage } from '@/components/ui/LazyImage'
 
-<img src={heroCity} alt="" />
+<LazyImage
+  src={heroCity}
+  srcSet={`${heroCity} 800w`}
+  sizes="(max-width: 900px) 100vw, 48vw"
+  alt=""
+  width="800"
+  height="950"
+  fetchPriority="high"
+  decoding="async"
+/>
 ```
 
-`public/` holds files served as-is: favicons, `icons.svg`, `robots.txt` and `sitemap.xml`.
+`LazyImage` wraps each image in a `.lazy-image` frame with a shimmer placeholder that fades out once the photo loads (or errors); cached images are detected on mount. Native hints such as `srcSet`, `sizes`, `loading` and `fetchPriority` pass through. Its styles live in `src/assets/css/lazy-image.css`.
+
+`public/` holds files served as-is: favicons, `logo.png`, `icons.svg`, `robots.txt` and `sitemap.xml`.
 
 ## Hooks
 

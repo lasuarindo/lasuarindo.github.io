@@ -6,8 +6,10 @@ Get a local copy running, make one verified change, and run the same checks CI r
 
 ```bash
 npm ci
-npm run dev        # http://localhost:5173
+npm run dev        # https://lasuarindo.test/ (HTTPS, port 443)
 ```
+
+The hostname must resolve locally through a hosts-file entry for `lasuarindo.test`; map it to a loopback address whose port 443 is free on your machine (`127.0.0.1`, or `127.0.0.2` if another local server owns `127.0.0.1:443`). `vite-plugin-mkcert` supplies a locally trusted certificate. The URL has no `:port` suffix unless you set `DEV_PORT`. To override the defaults without shell variables, put `DEV_DOMAIN` / `DEV_PORT` in a gitignored `.env.local` file — plain `npm run dev` then picks them up. See [Configuration](/docs/configuration#environment).
 
 The documentation site runs separately:
 
@@ -26,7 +28,7 @@ npm run docs:dev
 | `npm run check:parity` | Check that `id` and `en` bundles have matching keys and no draft markers |
 | `npm run docs:dev` | Docs dev server |
 | `npm run docs:build` | Build docs into `doc_build/` at `/` |
-| `npm run docs:build:pages` | Build docs at `/docs/` for GitHub Pages |
+| `npm run docs:build:pages` | Build docs at `/docs/` into `doc_build/` (local check only; CI does not publish docs) |
 | `npm run docs:preview` | Preview the built docs |
 
 `check:parity` runs in CI before the app build. A key added to only one language fails the deploy, so run it locally before pushing.
@@ -55,7 +57,7 @@ Start the app and check both languages:
 npm run dev
 ```
 
-Open `http://localhost:5173`. The new phrase appears in the home hero. Use the language switcher in the header to confirm the English value, then switch back to Indonesian.
+Open `https://lasuarindo.test/`. The new phrase appears in the home hero. Use the language switcher in the header to confirm the English value, then switch back to Indonesian.
 
 ## Verification
 

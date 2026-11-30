@@ -66,6 +66,6 @@ Short procedures for common changes. Each recipe assumes the app is installed an
 
 ## Review a change remotely
 
-The dev server allows a small set of ngrok hosts in `vite.config.js`. Start `npm run dev`, expose the port with your ngrok account, and share the generated URL. The allowed hosts are fixed in config, so use one of those domains.
+The dev server serves HTTPS at `https://lasuarindo.test/` on port 443 and allows a small set of ngrok hosts in `vite.config.js`. Start `npm run dev`, expose the dev port (443 by default, or `DEV_PORT` if set) with your ngrok account, and share the generated URL. The allowed hosts are fixed in config (the dev domain plus five ngrok suffixes), so use one of those domains.
 
 Next: [Deployment](/docs/deployment).

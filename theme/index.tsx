@@ -12,9 +12,9 @@ import {
 
 /**
  * Rspress's withBase() skips URLs that already start with the base path. On
- * the deployed /docs/ base, Docs section routes collide with that prefix, so
- * add it here; on the local / base nothing is added. Other sections are
- * handled by Rspress itself.
+ * the /docs/ base produced by docs:build:pages, Docs section routes collide
+ * with that prefix, so add it here; on the local / base nothing is added.
+ * Other sections are handled by Rspress itself.
  */
 export function Link(props: ComponentProps<typeof BasicLink>) {
   const baseRoot = (__DOCS_BASE__ || '/').replace(/\/+$/, '');

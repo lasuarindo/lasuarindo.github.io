@@ -35,7 +35,7 @@ features:
 specs:
   eyebrow: Under the hood
   title: The tools behind the pages.
-  note: CI checks locale parity, builds the app, then publishes to GitHub Pages.
+  note: CI checks locale parity, builds the app, then publishes the app to GitHub Pages. Docs are built locally only.
   groups:
     - label: Stack
       items:

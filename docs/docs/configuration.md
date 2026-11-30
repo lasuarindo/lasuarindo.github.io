@@ -13,17 +13,18 @@ Scripts, Vite settings, lint rules, locale parity checks and the build-time envi
 | `check:parity` | `node scripts/check-i18n-parity.mjs` | Validate locale bundles |
 | `docs:dev` | `rspress dev docs --base /` | Local docs server |
 | `docs:build` | `rspress build docs --base /` | Local docs build into `doc_build/` |
-| `docs:build:pages` | `rspress build docs` | Pages docs build at `/docs/` |
+| `docs:build:pages` | `rspress build docs` | Docs build at `/docs/` (local check only; CI does not publish docs) |
 | `docs:preview` | `rspress preview docs --base /` | Preview the built docs |
 
 ## Vite
 
 `vite.config.js`:
 
-- `base` comes from `process.env.BASE_PATH || '/'`. CI sets it; see [Deployment](/docs/deployment).
+- Config uses the **function form** of `defineConfig`, so it can call `loadEnv(mode, import.meta.dirname, '')` and read `.env*` files while the config is evaluated. The empty prefix is required because `DEV_*` has no `VITE_` prefix. Values already in `process.env` win over file values, so CI overrides still apply.
+- `base` comes from `env.BASE_PATH || '/'`, which includes `process.env.BASE_PATH`. CI sets it; see [Deployment](/docs/deployment).
 - The `@` alias points to `./src`.
-- Plugins: `@vitejs/plugin-react` and `@tailwindcss/vite`.
-- The dev server allows a small set of ngrok hosts so a local instance can be shared for review.
+- Plugins: `@vitejs/plugin-react`, `@tailwindcss/vite` and `vite-plugin-mkcert` (locally trusted HTTPS for `lasuarindo.test`).
+- The dev server serves HTTPS at `https://lasuarindo.test/` by default. Map `lasuarindo.test` in your hosts file to a loopback address whose port is free (`127.0.0.1`, or `127.0.0.2` when another local server owns `127.0.0.1:443`) — no IP is hardcoded in the config. `DEV_DOMAIN` overrides the hostname and `DEV_PORT` overrides the default port `443` — either in `.env.local` or in the process environment; `strictPort` keeps Vite from silently switching to another port. Restart the dev server after editing an env file. `vite-plugin-mkcert` supplies a locally trusted certificate, and the allowed-host list covers the dev domain plus a small set of ngrok hosts so a local instance can be shared for review.
 
 The relevant part of the file (vendor chunk groups are covered below):
 
@@ -32,18 +33,37 @@ The relevant part of the file (vendor chunk groups are covered below):
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import mkcert from 'vite-plugin-mkcert'
+import { defineConfig, loadEnv } from 'vite'
 
-const base = process.env.BASE_PATH || '/'
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, import.meta.dirname, '')
+  const base = env.BASE_PATH || '/'
+  const DEV_DOMAIN = env.DEV_DOMAIN || 'lasuarindo.test'
+  const DEV_PORT = Number(env.DEV_PORT || 443)
 
-export default defineConfig({
-  base,
-  plugins: [react(), tailwindcss()],
-  resolve: {
-    alias: {
-      '@': path.resolve(import.meta.dirname, './src'),
+  return {
+    base,
+    plugins: [react(), tailwindcss(), mkcert({ hosts: [DEV_DOMAIN] })],
+    resolve: {
+      alias: {
+        '@': path.resolve(import.meta.dirname, './src'),
+      },
     },
-  },
+    server: {
+      host: DEV_DOMAIN,
+      port: DEV_PORT,
+      strictPort: true,
+      allowedHosts: [
+        DEV_DOMAIN,
+        '.ngrok-free.app',
+        '.ngrok-free.dev',
+        '.ngrok.app',
+        '.ngrok.dev',
+        '.ngrok.io',
+      ],
+    },
+  }
 })
 ```
 
@@ -81,15 +101,23 @@ This is why a copy change should always touch both locale files. See [Quick star
 
 ## Environment
 
-No `.env` file is required. `BASE_PATH` is the only build-time variable: `vite.config.js` falls back to `/` when it is unset, and the deploy workflow sets the correct value for the repository.
+No env file is required for the defaults. `BASE_PATH` sets the app's production base and falls back to `/` when unset; the deploy workflow sets it for the repository. `DEV_DOMAIN` optionally overrides the local dev hostname (default `lasuarindo.test`), `DEV_PORT` overrides the local dev port (default `443`, use it when that port is taken on your machine), and `DOCS_BASE_PATH` optionally overrides the docs base passed to the theme override (default `/`).
+
+Vite reads these keys from `.env`, `.env.local`, `.env.[mode]` and `.env.[mode].local` via `loadEnv`, so plain `npm run dev` works without setting shell variables. For a local override put the values in **`.env.local`** (gitignored); never commit a `.env` file. Variables already in the process environment take precedence over file values, and a mode-specific file wins over a generic one. Restart the dev server after editing an env file.
+
+```dotenv
+# .env.local — optional local override
+DEV_DOMAIN=lasuarindo.test
+DEV_PORT=443
+```
 
 | Situation | `BASE_PATH` | Docs base |
 |---|---|---|
-| Organisation or user site (`<owner>.github.io`) | `/` | `/docs/` via `docs:build:pages` |
-| Project site (`<owner>.github.io/<repo>/`) | `/<repo>/` | `/docs/` via `docs:build:pages` |
+| Organisation or user site (`<owner>.github.io`) | `/` | `/docs/` via `docs:build:pages` (local only) |
+| Project site (`<owner>.github.io/<repo>/`) | `/<repo>/` | `/docs/` via `docs:build:pages` (local only) |
 | Local `npm run dev`, `npm run preview`, `npm run docs:*` | unset, so `/` | `/` via `--base /` |
 
-`rspress.config.ts` keeps `/docs/` as the published base; the local docs scripts override it with Rspress's `--base /` flag. Nothing secret is needed; see [Deployment](/docs/deployment).
+`rspress.config.ts` keeps `/docs/` as the base for `npm run docs:build:pages`; CI no longer publishes the docs, and the local docs scripts override it with Rspress's `--base /` flag. Nothing secret is needed; see [Deployment](/docs/deployment).
 
 ## Documentation site
 

@@ -1,4 +1,4 @@
-# Working With Us
+# Work with us
 
 The website offers three ways to start a conversation with the group.
 

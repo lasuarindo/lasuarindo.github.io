@@ -9,6 +9,7 @@ This page records the visual identity used by the website and the CSS system tha
 | `src/assets/images/logoHD-rmv.png` | Symbol + "PT. LASUARINDO" wordmark, transparent background (509×490) | Header, Footer |
 | `src/assets/images/logoHD.png` | Same lockup on a white background (2096×2016) | reference |
 | `public/favicon.png` | Symbol only, transparent (512×512) | `index.html` |
+| `public/logo.png` | Symbol only, transparent | Docs logo in `rspress.config.ts` |
 | `public/favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` | Symbol only, small sizes | `index.html` |
 
 The mark is two open, concentric arcs, a larger outer arc and a smaller inner arc, with the centre left empty. The wordmark is uppercase sans-serif, black. The symbolic meaning of the arcs has not been documented by the company; treat it as **TBD**.
@@ -62,6 +63,7 @@ The wordmark inside the logo image is a separate, fixed graphic. It is not types
 @import "./assets/css/chrome.css";
 @import "./assets/css/animations.css";
 @import "./assets/css/editorial.css";
+@import "./assets/css/lazy-image.css";
 ```
 
 | File | Layer | Role |
@@ -72,9 +74,10 @@ The wordmark inside the logo image is a separate, fixed graphic. It is not types
 | `surfaces.css` | components | Cards, glass and scrollbar treatments |
 | `chrome.css` | unlayered | Header, footer and navigation chrome |
 | `animations.css` | unlayered | Entrance and reveal animations |
-| `editorial.css` | unlayered | The final visual system, loaded last |
+| `editorial.css` | unlayered | The final visual system, loaded before the lazy-image frames |
+| `lazy-image.css` | unlayered | Shimmer placeholder frames, loaded after `editorial.css` |
 
-`layout.css` and `surfaces.css` open their own `@layer components` block, so Tailwind utilities still win over them. `editorial.css` is unlayered and imported last, so a semantic class from it wins over an incidental Tailwind utility. Its direction is paper, ink and one red: no gradients, no glass, no per-card scroll reveals.
+`layout.css` and `surfaces.css` open their own `@layer components` block, so Tailwind utilities still win over them. `editorial.css` is unlayered and is the final visual system, so a semantic class from it wins over an incidental Tailwind utility; `lazy-image.css` is imported after it only to fill image frames with the shimmer placeholder. Its direction is paper, ink and one red: no gradients, no glass, no per-card scroll reveals.
 
 ```mermaid
 flowchart LR
