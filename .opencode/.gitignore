@@ -1,0 +1,4 @@
+# Workspace lokal untuk seluruh artefak agent (scripts, hasil, screenshot, log).
+# Jangan pernah di-commit; lihat AGENTS.md -> Local temp workspace.
+*
+!.gitignore

@@ -20,9 +20,15 @@ Use installed skills when relevant; do not install or modify skills without expl
 
 Index: `.agents/rules/index.md`. Leaves: `safety.md`, `workflow.md`, `docs.md`, `structure.md`, `git.md`. Open only the file matching the task; do not load the folder wholesale.
 
+## Local temp workspace
+
+- `.opencode/` is the **only** place for agent-generated temp artifacts — scripts, screenshots, reports, logs, downloads. Never write them to `%TEMP%` / `/tmp` or another system temp folder.
+- Put helper scripts in `.opencode/scripts/` and outputs in `.opencode/results/`; create more subfolders there as needed. Its `.gitignore` (`*` + `!.gitignore`) keeps the whole workspace out of git.
+- Existing `.opencode/` content is from earlier sessions: preserve it, and do not delete or overwrite it without an explicit request.
+
 ## Restrictions
 
-- Never commit secrets/`.env`, build artifacts (`dist/`, `doc_build/`), or internal notes.
+- Never commit secrets/`.env`, build artifacts (`dist/`, `doc_build/`), or internal notes (all of it belongs in `.opencode/`).
 - Do not push without an explicit request. Do not install new skills without approval.
 
 ---

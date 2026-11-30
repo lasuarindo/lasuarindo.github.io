@@ -23,8 +23,9 @@ Use a sub-agent only for genuinely large/heavy tasks (multi-file/multi-module, m
 
 ## Internal notes
 
-- Internal notes/reports must never be committed (use any local-only folder; keep its `.gitignore` as `*` + `!.gitignore`).
-- If such a folder is absent, create it; never place committed deliverables inside it.
+- All agent temp artifacts (scripts, screenshots, reports, logs, downloads) go in `.opencode/` only — never in `%TEMP%` / `/tmp`. Internal notes/reports must never be committed.
+- Keep `.opencode/.gitignore` as `*` + `!.gitignore`. If the folder is absent, create it; never place committed deliverables inside it.
+- Preserve existing `.opencode/` content from earlier sessions; do not delete or overwrite it without an explicit request.
 
 ## Dependencies
 
