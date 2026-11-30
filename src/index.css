@@ -17,3 +17,6 @@
 /* Editorial system is the final word: paper/ink palette, one type scale, one
    button/card family, and restrained motion. Loaded last, unlayered. */
 @import "./assets/css/editorial.css";
+
+/* Lazy-image shimmer frames, layered over the editorial image frames. */
+@import "./assets/css/lazy-image.css";

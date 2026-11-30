@@ -4,6 +4,7 @@ import { useLanguage } from '@/i18n/language.js';
 import { localized } from '@/utils/localized';
 import { Icon } from '@/components/ui/Icon';
 import { DraftBadge, DraftNote } from '@/components/ui/DraftBadge';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { CONTAINER } from '@/constants/layout';
 import { routePaths } from '@/app/paths';
 import { getSectorByKey } from '@/data/sectors';
@@ -86,7 +87,7 @@ export function SectorDetailSection({ sectorKey, index }) {
 
           <div className="dossier__media">
             <figure className="figure figure--wide">
-              <img
+              <LazyImage
                 src={media.src}
                 alt=""
                 width={media.width}

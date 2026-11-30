@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { useHomeStrings } from '../useHomeStrings';
 import heroCity800 from '@/assets/images/opt/jakarta-golden-hour-1562367072-800-opt.webp';
 import heroCity1600 from '@/assets/images/opt/jakarta-golden-hour-1562367072-1600-opt.webp';
@@ -61,7 +62,7 @@ export function HomeHero() {
       </div>
 
       <div className="cover__media">
-        <img
+        <LazyImage
           src={heroCity800}
           srcSet={`${heroCity800} 800w, ${heroCity1600} 1600w`}
           sizes="(max-width: 900px) 100vw, 48vw"

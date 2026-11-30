@@ -2,6 +2,7 @@ import React from 'react';
 import { useLanguage } from '@/i18n/language.js';
 import { localized } from '@/utils/localized';
 import { Stars } from '@/components/ui/Stars';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { getLeaderByKey } from '@/data/leadership';
 import { CONTAINER } from '@/constants/layout';
 import { useAboutStrings } from '../useAboutStrings';
@@ -51,7 +52,7 @@ export function AboutCommissioner() {
             </div>
           </div>
           <div className="leader__figure">
-            <img
+            <LazyImage
               src={commissionerImg}
               alt={localized(commissioner.imageAlt, language)}
               width="800"

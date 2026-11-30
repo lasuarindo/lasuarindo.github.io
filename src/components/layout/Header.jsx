@@ -5,6 +5,7 @@ import idCommon from '@/i18n/locales/id/common.json';
 import enCommon from '@/i18n/locales/en/common.json';
 import { MobileMenu } from '@/components/layout/MobileMenu';
 import { Icon } from '@/components/ui/Icon';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { ctaLink, isNavActive, mainNav } from '@/data/navigation';
 import logoImg from '@/assets/images/logoHD-rmv.png';
@@ -23,7 +24,12 @@ export function Header() {
       <header className="site-header">
         <div className="wrap site-header__inner">
           <Link to={paths.home} className="site-header__brand">
-            <img src={logoImg} alt="PT. LASUARINDO Logo" className="site-header__logo" />
+            <LazyImage
+              src={logoImg}
+              alt="PT. LASUARINDO Logo"
+              className="site-header__logo"
+              wrapperClassName="lazy-image--inline"
+            />
             <span className="site-header__name">LASUARINDO GROUP</span>
           </Link>
 

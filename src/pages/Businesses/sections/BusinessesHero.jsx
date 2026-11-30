@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { useBusinessesStrings } from '../useBusinessesStrings';
 import heroCity from '@/assets/images/opt/hero-city-wide-1600.webp';
 import { paths } from '@/app/paths';
@@ -29,7 +30,7 @@ export function BusinessesHero() {
       </div>
 
       <div className="cover__media">
-        <img
+        <LazyImage
           src={heroCity}
           alt=""
           width="1600"

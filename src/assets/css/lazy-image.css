@@ -1,0 +1,77 @@
+/* Lazy image placeholder: a quiet shimmer that fades out when the photo is
+   ready. Unlayered, loaded after editorial.css so it can fill its frame. */
+
+.lazy-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Existing editorial frames keep their aspect ratio; the wrapper just fills
+   them so the shimmer and the image share exactly the same box. */
+.cover__media > .lazy-image,
+.figure > .lazy-image,
+.unit-card__media > .lazy-image,
+.leader__figure > .lazy-image,
+.carousel__frame > .lazy-image {
+  position: absolute;
+  inset: 0;
+}
+
+.lazy-image--inline {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+}
+
+.footer-gallery > .lazy-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.lazy-image__shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--color-surface-container-high);
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.6) 45%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: lazy-image-shimmer 1.5s ease-in-out infinite;
+  opacity: 1;
+  transition: opacity 500ms ease;
+}
+
+@keyframes lazy-image-shimmer {
+  from { background-position: -150% 0; }
+  to { background-position: 150% 0; }
+}
+
+.lazy-image[data-loaded='true'] .lazy-image__shimmer {
+  opacity: 0;
+}
+
+/* Dark hero/ink frames use a low-contrast shimmer instead of a white sweep. */
+.cover:not(.cover--light) .cover__media > .lazy-image .lazy-image__shimmer,
+.section--ink .figure > .lazy-image .lazy-image__shimmer,
+.section--ink .leader__figure > .lazy-image .lazy-image__shimmer,
+.unit-hero--protocol .figure > .lazy-image .lazy-image__shimmer,
+.unit-band > .lazy-image .lazy-image__shimmer {
+  background-color: var(--color-ink-soft);
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.09) 45%,
+    transparent 70%
+  );
+}

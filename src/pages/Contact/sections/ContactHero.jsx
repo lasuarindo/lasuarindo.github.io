@@ -1,4 +1,5 @@
 import React from 'react';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { useContactStrings } from '../useContactStrings';
 import contactHeroImg from '@/assets/images/opt/jakarta-dusk-1666884257245-1200x1198-opt.webp';
 
@@ -21,7 +22,7 @@ export function ContactHero() {
         </p>
       </div>
       <div className="cover__media">
-        <img
+        <LazyImage
           src={contactHeroImg}
           alt=""
           width="1200"

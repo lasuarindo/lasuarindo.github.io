@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { useStrings } from '@/i18n/useStrings';
 import idCommon from '@/i18n/locales/id/common.json';
 import enCommon from '@/i18n/locales/en/common.json';
@@ -21,7 +22,7 @@ export function ImageCarousel({ images, className = '' }) {
     <div className={`carousel ${className}`.trim()}>
       <div className="carousel__frame figure" aria-live="polite">
         {images.map((image, i) => (
-          <img
+          <LazyImage
             key={image.src}
             src={image.src}
             alt={i === index ? image.alt : ''}
@@ -31,6 +32,7 @@ export function ImageCarousel({ images, className = '' }) {
             decoding="async"
             className={i === index ? 'is-active' : ''}
             aria-hidden={i === index ? undefined : 'true'}
+            placeholder={i === index}
           />
         ))}
       </div>

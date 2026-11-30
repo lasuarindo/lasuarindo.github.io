@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useLanguage } from '@/i18n/language.js';
 import { localized } from '@/utils/localized';
 import { Icon } from '@/components/ui/Icon';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { getSectorByKey } from '@/data/sectors';
 import { getUnitCategory } from '@/data/units';
 import { unitImage } from '@/data/unitVisual';
@@ -21,7 +22,7 @@ export function UnitCard({ unit, detailLabel }) {
       className="card card--grow unit-card no-underline"
     >
       <div className="unit-card__media">
-        <img src={unitImage(unit)} alt="" loading="lazy" decoding="async" />
+        <LazyImage src={unitImage(unit)} alt="" loading="lazy" decoding="async" />
         <span className="unit-card__badge">
           {category ? localized(category.label, language) : unit.name}
         </span>

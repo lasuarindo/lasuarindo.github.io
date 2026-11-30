@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { Icon } from '@/components/ui/Icon';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { CONTAINER } from '@/constants/layout';
 import { engagementLinks, paths } from '@/app/paths';
 import { useHomeStrings } from '../useHomeStrings';
@@ -49,7 +50,7 @@ export function HomeJourney() {
           </div>
 
           <div className="figure figure--portrait">
-            <img src={partnershipImg} alt={h.journeyImageAlt} width="960" height="1200" loading="lazy" decoding="async" />
+            <LazyImage src={partnershipImg} alt={h.journeyImageAlt} width="960" height="1200" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { useAboutStrings } from '../useAboutStrings';
 import aboutTeamImg from '@/assets/images/opt/office-wide-1527192491265-1200x1193-opt.webp';
 
@@ -38,7 +39,7 @@ export function AboutHero() {
       </div>
 
       <div className="cover__media">
-        <img
+        <LazyImage
           src={aboutTeamImg}
           alt={t.about.heroImageAlt}
           width="1200"

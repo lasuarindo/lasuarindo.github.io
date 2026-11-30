@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '@/components/ui/Icon';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { CONTAINER } from '@/constants/layout';
 import { useBusinessesStrings } from '../useBusinessesStrings';
 import vamosImg from '@/assets/images/opt/vamos-1200.webp';
@@ -12,7 +13,7 @@ export function BusinessesVamos() {
       <div className={CONTAINER}>
         <div className="split">
           <div className="figure figure--portrait">
-            <img src={vamosImg} alt={t.businesses.imageAlts.vamos} width="1200" height="900" loading="lazy" decoding="async" />
+            <LazyImage src={vamosImg} alt={t.businesses.imageAlts.vamos} width="1200" height="900" loading="lazy" decoding="async" />
           </div>
           <div>
             <span className="eyebrow">{t.businesses.vamosBadge}</span>

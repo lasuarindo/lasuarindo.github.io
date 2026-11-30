@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router';
 import { Icon } from '@/components/ui/Icon';
+import { LazyImage } from '@/components/ui/LazyImage';
 import logoImg from '@/assets/images/logoHD-rmv.png';
 import { footerGallery } from '@/data/footerGallery';
 import { useStrings } from '@/i18n/useStrings';
@@ -42,7 +43,7 @@ export function Footer() {
             <p className="eyebrow eyebrow--light">{t.footer.creativeEcosystem}</p>
             <div className="footer-gallery">
               {gallery.map((src) => (
-                <img key={src} src={src} alt="" loading="lazy" />
+                <LazyImage key={src} src={src} alt="" loading="lazy" />
               ))}
             </div>
           </div>
@@ -53,7 +54,12 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:gap-16">
           <div>
             <div className="flex items-center gap-3">
-              <img src={logoImg} alt="Lasuarindo" className="h-10 w-auto" />
+              <LazyImage
+                src={logoImg}
+                alt="Lasuarindo"
+                className="h-10 w-auto"
+                wrapperClassName="lazy-image--inline"
+              />
               <span className="font-[var(--font-display)] text-[18px] font-bold tracking-[-0.02em] text-[#f7f5f1]">
                 LASUARINDO GROUP
               </span>

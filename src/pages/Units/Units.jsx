@@ -10,6 +10,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { DraftBadge } from '@/components/ui/DraftBadge';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { FinalCta } from '@/components/ui/FinalCta';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { CONTAINER } from '@/constants/layout';
 import { paths, routePaths } from '@/app/paths';
 import { ecosystems } from '@/data/ecosystems';
@@ -88,7 +89,7 @@ export function Units() {
             </div>
             <div className="register-hero__media">
               <figure className="figure figure--portrait">
-                <img
+                <LazyImage
                   src={heroImg}
                   alt=""
                   width={800}

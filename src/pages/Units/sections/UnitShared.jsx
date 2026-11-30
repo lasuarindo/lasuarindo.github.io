@@ -1,5 +1,6 @@
 import React from 'react';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { paths } from '@/app/paths';
 
 /** The same breadcrumb sits at the top of every themed dossier. */
@@ -20,7 +21,7 @@ export function UnitBreadcrumb({ unit, common }) {
 export function UnitFigure({ image, className = '', priority = false }) {
   return (
     <figure className={`figure ${className}`.trim()}>
-      <img
+      <LazyImage
         src={image.src}
         alt=""
         width={image.width}
