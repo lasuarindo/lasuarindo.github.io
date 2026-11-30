@@ -1161,6 +1161,7 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .strengths__body { margin: 16px auto 0; text-align: center; }
 
 .leader__figure {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
