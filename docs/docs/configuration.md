@@ -11,7 +11,7 @@ Scripts, Vite settings, lint rules, locale parity checks and the build-time envi
 | `preview` | `vite preview` | Preview the production build |
 | `lint` | `oxlint` | Lint source files |
 | `check:parity` | `node scripts/check-i18n-parity.mjs` | Validate locale bundles |
-| `docs:dev` | `rspress dev docs --base /` | Local docs server |
+| `docs:dev` | `rspress dev docs --base / --host docs.lasuarindo.test --port 443` | Local docs server at `https://docs.lasuarindo.test/` |
 | `docs:build` | `rspress build docs --base /` | Local docs build into `doc_build/` |
 | `docs:build:pages` | `rspress build docs` | Docs build at `/docs/` (local check only; CI does not publish docs) |
 | `docs:preview` | `rspress preview docs --base /` | Preview the built docs |

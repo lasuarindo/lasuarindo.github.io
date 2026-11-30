@@ -23,6 +23,22 @@ Navigation is file-based:
 
 Output is `doc_build/`, which is gitignored. The deploy workflow no longer builds or publishes the docs; the Pages artifact contains only the app. `npm run docs:build:pages` still builds at `/docs/` for a local check, and `scripts/fix-docs-pages-paths.mjs` remains in the repo but is not run by CI. `rspress.config.ts` keeps `base: '/docs/'`; the local `docs:dev`, `docs:build` and `docs:preview` scripts override it with `--base /`. A new or renamed docs page must be added to its folder's `_meta.json`. A new section needs an entry in `_nav.json` and its own `_meta.json`.
 
+### Local dev domain
+
+`npm run docs:dev` runs `rspress dev docs --base / --host docs.lasuarindo.test --port 443`, so the docs open at `https://docs.lasuarindo.test/` with no `:port` suffix. Two things are needed locally:
+
+1. A hosts entry mapping `docs.lasuarindo.test` to a loopback address whose port 443 is free. The app already uses `lasuarindo.test` on its own loopback address, so pick a different one (for example `127.0.0.4` when `127.0.0.1`–`127.0.0.3` are taken).
+2. A locally trusted certificate generated with mkcert:
+   ```bash
+   mkdir -p .opencode/certs
+   mkcert -cert-file .opencode/certs/docs.lasuarindo.test.pem \
+          -key-file .opencode/certs/docs.lasuarindo.test-key.pem \
+          docs.lasuarindo.test
+   ```
+   The certificate and key stay in the gitignored `.opencode/certs/` folder. `rspress.config.ts` passes them to Rsbuild through `builderConfig.server.https`. A fresh clone without those files still builds and runs on plain HTTP; `DOCS_TLS_KEY` and `DOCS_TLS_CERT` can point to a different pair.
+
+Pass `--port` explicitly if 443 is unavailable (for example `npm run docs:dev -- --port 8443`); the hostname then appears with that port in the URL.
+
 ### Static assets and home markup
 
 - `docs/public/logo.png` is the symbol-only mark copied from `public/favicon.png`; the same file also lives at `public/logo.png` so `/logo.png` resolves at the site root in local docs builds and in the app's Pages artifact. The `logo` field in `rspress.config.ts` points at it with 28×28 dimensions, so it stays visible in both theme modes.

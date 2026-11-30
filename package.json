@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "check:parity": "node scripts/check-i18n-parity.mjs",
     "preview": "vite preview",
-    "docs:dev": "rspress dev docs --base /",
+    "docs:dev": "rspress dev docs --base / --host docs.lasuarindo.test --port 443",
     "docs:build": "rspress build docs --base /",
     "docs:build:pages": "rspress build docs",
     "docs:preview": "rspress preview docs --base /"

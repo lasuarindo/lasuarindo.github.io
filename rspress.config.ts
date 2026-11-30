@@ -1,9 +1,19 @@
+import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from '@rspress/core'
 import rspressPluginMermaid from 'rspress-plugin-mermaid'
 
 // Build-time only: tells the custom Link override which base the artifact uses.
 const docsBase = process.env.DOCS_BASE_PATH || '/'
+
+// Local HTTPS for docs.lasuarindo.test. Certificates are generated with mkcert
+// into the gitignored .opencode/certs/ folder; a fresh clone without them simply
+// uses plain HTTP, so builds and CI are unaffected.
+const tlsKeyPath = process.env.DOCS_TLS_KEY || path.resolve('.opencode/certs/docs.lasuarindo.test-key.pem')
+const tlsCertPath = process.env.DOCS_TLS_CERT || path.resolve('.opencode/certs/docs.lasuarindo.test.pem')
+const https = fs.existsSync(tlsKeyPath) && fs.existsSync(tlsCertPath)
+  ? { key: fs.readFileSync(tlsKeyPath), cert: fs.readFileSync(tlsCertPath) }
+  : undefined
 
 export default defineConfig({
   root: 'docs',
@@ -35,6 +45,7 @@ export default defineConfig({
         __DOCS_BASE__: JSON.stringify(docsBase),
       },
     },
+    ...(https ? { server: { https } } : {}),
   },
   plugins: [rspressPluginMermaid()],
   themeConfig: {

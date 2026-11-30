@@ -14,8 +14,10 @@ The hostname must resolve locally through a hosts-file entry for `lasuarindo.tes
 The documentation site runs separately:
 
 ```bash
-npm run docs:dev
+npm run docs:dev        # https://docs.lasuarindo.test/
 ```
+
+It needs its own hosts entry (`docs.lasuarindo.test` → a loopback address whose port 443 is free) and a local certificate — see [Rspress setup](/docs/guide-setup#local-dev-domain).
 
 ## Scripts
 
