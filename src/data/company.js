@@ -7,7 +7,7 @@
 export const company = {
   name: 'Lasuarindo Group',
   legalName: 'PT Lasuarindo Group',
-  email: 'contact@lasuarindo.co.id',
+  email: 'info@lasuarindo.co.id',
   address: {
     street: 'Jl. Tamblong No.46, Kb. Pisang, Kec. Sumur Bandung',
     city: 'Kota Bandung',
@@ -29,7 +29,7 @@ export const company = {
     { label: 'Website', icon: 'language', url: 'https://www.lasuarindo.co.id' },
     { label: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/lasuarindogroup' },
     { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com' },
-    { label: 'Email', icon: 'mail', url: 'mailto:contact@lasuarindo.co.id' },
+    { label: 'Email', icon: 'mail', url: 'mailto:info@lasuarindo.co.id' },
   ],
 };
 

@@ -1,6 +1,6 @@
 # Contact
 
-This page shows how to reach Lasuarindo Group. The form checks entries in your browser but does not send messages. Use contact@lasuarindo.co.id to reach the group.
+This page shows how to reach Lasuarindo Group. The form checks entries in your browser but does not send messages. Use info@lasuarindo.co.id to reach the group.
 
 ## What you can find
 

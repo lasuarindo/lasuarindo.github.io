@@ -4,7 +4,7 @@ This page explains how to reach the group and what to do when you need help.
 
 ## How to contact the group
 
-- **Email:** contact@lasuarindo.co.id
+- **Email:** info@lasuarindo.co.id
 - **Address:** Jl. Tamblong No.46, Kb. Pisang, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40112, Indonesia
 - **Office hours:** Monday to Friday, 08:30 to 17:00 WIB. Closed on weekends.
 
